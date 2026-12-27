@@ -50,6 +50,11 @@ class AppWindow extends JFrame {
     // Runs when the Send button is pressed.
     private void send(String typed) {
         draft.amount = typed;
+        String problem = InputChecks.amountError(draft);
+        if (problem != null) {
+            Dialogs.message(this, "Please check the amount", problem);
+            return;                                                 // nothing is sent
+        }
         Dialogs.message(this, "Sent", "You sent " + TextTools.money("USD", draft.amountSent()) + "."
                 + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken()));
     }
