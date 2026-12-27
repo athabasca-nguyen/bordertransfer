@@ -4,6 +4,7 @@ import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 /**
@@ -22,9 +23,11 @@ class AppWindow extends JFrame {
     }
 
     void render() {
+        JTextField amountBox = new JTextField(16);                  // 16 letters wide
         JPanel body = Layout.column(
                 new JLabel("BorderTransfer"),
-                new JLabel("How much do you want to send, in USD?"));
+                new JLabel("How much do you want to send, in USD?"),
+                amountBox);
 
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
 
