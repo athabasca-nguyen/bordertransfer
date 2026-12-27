@@ -12,4 +12,9 @@ class Transfer {
     BigDecimal amountSent() {
         return new BigDecimal(amount.replaceAll("[$,\\s]", ""));
     }
+
+    // What leaves the sender's account: the amount plus the fee
+    BigDecimal totalTaken() {
+        return amountSent().add(Bank.FEE);
+    }
 }
