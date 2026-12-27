@@ -1,0 +1,15 @@
+import java.math.BigDecimal;
+
+/**
+ * One transfer of money
+ */
+class Transfer {
+
+    // The amount to send
+    String amount = "";
+
+    // The typed amount as a number. Dollar signs, commas and spaces are removed first.
+    BigDecimal amountSent() {
+        return new BigDecimal(amount.replaceAll("[$,\\s]", ""));
+    }
+}

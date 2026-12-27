@@ -13,6 +13,8 @@ import javax.swing.border.EmptyBorder;
  */
 class AppWindow extends JFrame {
 
+    Transfer draft = new Transfer();                            // the transfer being created
+
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
         setSize(1120, 760);
@@ -47,6 +49,7 @@ class AppWindow extends JFrame {
 
     // Runs when the Send button is pressed.
     private void send(String typed) {
-        Dialogs.message(this, "Sent", "You sent " + typed + ".");
+        draft.amount = typed;
+        Dialogs.message(this, "Sent", "You sent " + draft.amountSent() + ".");
     }
 }
