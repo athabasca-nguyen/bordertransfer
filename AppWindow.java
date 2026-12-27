@@ -4,6 +4,7 @@ import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
 
 /**
  * The main window of the BorderTransfer program. 
@@ -21,7 +22,11 @@ class AppWindow extends JFrame {
     }
 
     void render() {
-        JLabel body = new JLabel("BorderTransfer");
+        JPanel body = Layout.column(
+                new JLabel("BorderTransfer"),
+                new JLabel("How much do you want to send, in USD?"));
+
+        body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
 
         JPanel page = new JPanel(new BorderLayout());
         page.setBackground(Color.WHITE);
