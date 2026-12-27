@@ -1,6 +1,7 @@
 import java.awt.BorderLayout;
 import java.awt.Color;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -24,10 +25,14 @@ class AppWindow extends JFrame {
 
     void render() {
         JTextField amountBox = new JTextField(16);                  // 16 letters wide
+        JButton sendButton = new JButton("Send");
+        sendButton.addActionListener(e -> send(amountBox.getText()));
+
         JPanel body = Layout.column(
                 new JLabel("BorderTransfer"),
                 new JLabel("How much do you want to send, in USD?"),
-                amountBox);
+                amountBox,
+                sendButton);
 
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
 
@@ -38,5 +43,10 @@ class AppWindow extends JFrame {
         setContentPane(page);
         revalidate();                                               
         repaint();                                                  
+    }
+
+    // Runs when the Send button is pressed.
+    private void send(String typed) {
+        Dialogs.message(this, "Sent", "You sent " + typed + ".");
     }
 }
