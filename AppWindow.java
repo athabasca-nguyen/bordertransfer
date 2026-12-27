@@ -50,6 +50,6 @@ class AppWindow extends JFrame {
     // Runs when the Send button is pressed.
     private void send(String typed) {
         draft.amount = typed;
-        Dialogs.message(this, "Sent", "You sent " + draft.amountSent() + ".");
+        Dialogs.message(this, "Sent", "You sent " + TextTools.money("USD", draft.amountSent()) + ".");
     }
 }
