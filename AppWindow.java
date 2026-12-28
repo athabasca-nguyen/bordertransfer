@@ -60,7 +60,8 @@ class AppWindow extends JFrame {
         }
         bank.send(draft);
         Dialogs.message(this, "Your transfer is " + draft.status, "You sent " + TextTools.money("USD", draft.amountSent()) + "."
-                + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken()));
+                + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken())
+                + "<br><br>" + Status.meaning(draft.status));
         draft = newDraft();                                         // ready for the next transfer
         render();
     }
