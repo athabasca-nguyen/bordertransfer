@@ -16,4 +16,25 @@ class Bank {
             new Account("Everyday Checking", "USD", "4821", "1100.00"),
             new Account("Saving", "CAD", "3309", "2500.00"),
             new Account("Saving Plus", "CAD", "3390", "900.00")));
+
+    // All accounts that hold this currency
+    List<Account> accountsIn(String currency) {
+        List<Account> matches = new ArrayList<>();
+        for (Account account : accounts) {
+            if (account.currency.equals(currency)) matches.add(account);
+        }
+        return matches;
+    }
+
+    // The first account that holds this currency
+    Account firstAccount(String currency) {
+        List<Account> matches = accountsIn(currency);
+        if (matches.isEmpty()) throw new IllegalStateException("No " + currency + " account");
+        return matches.get(0);
+    }
+
+    // Sends a transfer: the total leaves the account that pays.
+    void send(Transfer transfer) {
+        transfer.from.balance = transfer.from.balance.subtract(transfer.totalTaken());
+    }
 }

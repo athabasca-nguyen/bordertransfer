@@ -8,6 +8,9 @@ class Transfer {
     // The amount to send
     String amount = "";
 
+    // The account that pays
+    Account from;
+
     // The typed amount as a number. Dollar signs, commas and spaces are removed first.
     BigDecimal amountSent() {
         return new BigDecimal(amount.replaceAll("[$,\\s]", ""));

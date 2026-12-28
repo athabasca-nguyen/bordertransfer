@@ -14,7 +14,7 @@ import javax.swing.border.EmptyBorder;
 class AppWindow extends JFrame {
 
     Bank bank = new Bank();                                     // the demo bank
-    Transfer draft = new Transfer();                            // the transfer being created
+    Transfer draft = newDraft();                                // the transfer being created
 
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
@@ -33,7 +33,7 @@ class AppWindow extends JFrame {
 
         JPanel body = Layout.column(
                 new JLabel("BorderTransfer"),
-                new JLabel("From: " + bank.accounts.get(0)),
+                new JLabel("From: " + draft.from),
                 new JLabel("How much do you want to send, in USD?"),
                 amountBox,
                 sendButton);
@@ -57,7 +57,17 @@ class AppWindow extends JFrame {
             Dialogs.message(this, "Please check the amount", problem);
             return;                                                 // nothing is sent
         }
+        bank.send(draft);
         Dialogs.message(this, "Sent", "You sent " + TextTools.money("USD", draft.amountSent()) + "."
                 + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken()));
+        draft = newDraft();                                         // ready for the next transfer
+        render();
+    }
+
+    // An empty transfer, paid from the first USD account
+    private Transfer newDraft() {
+        Transfer transfer = new Transfer();
+        transfer.from = bank.firstAccount("USD");
+        return transfer;
     }
 }
