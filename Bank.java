@@ -17,6 +17,9 @@ class Bank {
             new Account("Saving", "CAD", "3309", "2500.00"),
             new Account("Saving Plus", "CAD", "3390", "900.00")));
 
+    // The sent transfers, the newest is first
+    final List<Transfer> history = new ArrayList<>();
+
     // All accounts that hold this currency
     List<Account> accountsIn(String currency) {
         List<Account> matches = new ArrayList<>();
@@ -34,7 +37,11 @@ class Bank {
     }
 
     // Sends a transfer: the total leaves the account that pays.
+    // A transfer that was already sent is ignored, so it can not be paid twice.
     void send(Transfer transfer) {
+        if (history.contains(transfer)) return;
+        history.add(0, transfer);
+
         transfer.from.balance = transfer.from.balance.subtract(transfer.totalTaken());
         transfer.status = Status.ACCEPTED;
     }

@@ -38,6 +38,11 @@ class AppWindow extends JFrame {
                 amountBox,
                 sendButton);
 
+        // One line for each sent transfer
+        for (Transfer transfer : bank.history) {
+            Layout.add(body, new JLabel(TextTools.money("USD", transfer.totalTaken()) + ", " + transfer.status));
+        }
+
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
 
         JPanel page = new JPanel(new BorderLayout());
