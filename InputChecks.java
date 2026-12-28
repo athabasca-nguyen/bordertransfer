@@ -11,6 +11,15 @@ class InputChecks {
         if (typed.isEmpty()) return "Enter an amount, for example 250.00.";
         if (!typed.matches(AMOUNT_PATTERN)) return "Use numbers with a dot for cents, for example 1000.00.";
 
+        // From here on the text is a real number, so it is safe to do math with it.
+        if (draft.amountSent().signum() == 0) return "The amount must be more than zero.";
+
+        // compareTo() above 0 means the amount is bigger than the limit.
+        if (draft.amountSent().compareTo(Bank.LIMIT) > 0) {
+            return "The most you can send at one time is " + TextTools.money("USD", Bank.LIMIT)
+                    + ". You entered " + TextTools.money("USD", draft.amountSent()) + ".";
+        }
+
         return null;
     }
 

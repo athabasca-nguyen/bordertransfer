@@ -11,6 +11,9 @@ class Bank {
     // The fee for every transfer, in USD
     static final BigDecimal FEE = new BigDecimal("5.00");
 
+    // The most you can send at one time, in USD
+    static final BigDecimal LIMIT = new BigDecimal("5000");
+
     // The sender's accounts
     final List<Account> accounts = new ArrayList<>(Arrays.asList(
             new Account("Everyday Checking", "USD", "4821", "1100.00"),
