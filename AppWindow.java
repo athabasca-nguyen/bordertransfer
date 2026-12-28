@@ -40,7 +40,8 @@ class AppWindow extends JFrame {
 
         // One line for each sent transfer
         for (Transfer transfer : bank.history) {
-            Layout.add(body, new JLabel(TextTools.money("USD", transfer.totalTaken()) + ", " + transfer.status));
+            Layout.add(body, new JLabel(transfer.reference + ", " + TextTools.money("USD", transfer.totalTaken())
+                    + ", " + transfer.status));
         }
 
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
@@ -63,8 +64,9 @@ class AppWindow extends JFrame {
             Dialogs.message(this, "Please check the amount", problem);
             return;                                                 // nothing is sent
         }
+        draft.reference = bank.newReference();
         bank.send(draft);
-        Dialogs.message(this, "Your transfer is " + draft.status, "You sent " + TextTools.money("USD", draft.amountSent()) + "."
+        Dialogs.message(this, draft.reference + " is " + draft.status, "You sent " + TextTools.money("USD", draft.amountSent()) + "."
                 + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken())
                 + "<br><br>" + Status.meaning(draft.status));
         draft = newDraft();                                         // ready for the next transfer

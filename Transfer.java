@@ -5,6 +5,9 @@ import java.math.BigDecimal;
  */
 class Transfer {
 
+    // The number of the transfer, for example "BT-1005". It is empty (null) until the transfer is sent.
+    String reference;
+
     // Where the transfer is, for example "Draft"
     String status = Status.DRAFT;
 

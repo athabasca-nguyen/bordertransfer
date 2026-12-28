@@ -20,6 +20,9 @@ class Bank {
     // The sent transfers, the newest is first
     final List<Transfer> history = new ArrayList<>();
 
+    // The number for the next transfer
+    private int nextReferenceNumber = 1005;
+
     // All accounts that hold this currency
     List<Account> accountsIn(String currency) {
         List<Account> matches = new ArrayList<>();
@@ -34,6 +37,13 @@ class Bank {
         List<Account> matches = accountsIn(currency);
         if (matches.isEmpty()) throw new IllegalStateException("No " + currency + " account");
         return matches.get(0);
+    }
+
+    // A reference that nobody has used yet: BT-1005, then BT-1006, and so on
+    String newReference() {
+        String reference = "BT-" + nextReferenceNumber;
+        nextReferenceNumber = nextReferenceNumber + 1;
+        return reference;
     }
 
     // Sends a transfer: the total leaves the account that pays.
