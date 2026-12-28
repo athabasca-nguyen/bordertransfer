@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 /**
  * One transfer of money
@@ -7,6 +8,9 @@ class Transfer {
 
     // The number of the transfer, for example "BT-1005". It is empty (null) until the transfer is sent.
     String reference;
+
+    // Today, for example "2026-12-28"
+    String date = LocalDate.now().toString();
 
     // Where the transfer is, for example "Draft"
     String status = Status.DRAFT;

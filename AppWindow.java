@@ -40,8 +40,8 @@ class AppWindow extends JFrame {
 
         // One line for each sent transfer
         for (Transfer transfer : bank.history) {
-            Layout.add(body, new JLabel(transfer.reference + ", " + TextTools.money("USD", transfer.totalTaken())
-                    + ", " + transfer.status));
+            Layout.add(body, new JLabel(transfer.date + ", " + transfer.reference + ", "
+                    + TextTools.money("USD", transfer.totalTaken()) + ", " + transfer.status));
         }
 
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
