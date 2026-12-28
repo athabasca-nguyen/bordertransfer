@@ -5,6 +5,9 @@ import java.math.BigDecimal;
  */
 class Transfer {
 
+    // Where the transfer is, for example "Draft"
+    String status = Status.DRAFT;
+
     // The amount to send
     String amount = "";
 

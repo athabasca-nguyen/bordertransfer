@@ -36,5 +36,6 @@ class Bank {
     // Sends a transfer: the total leaves the account that pays.
     void send(Transfer transfer) {
         transfer.from.balance = transfer.from.balance.subtract(transfer.totalTaken());
+        transfer.status = Status.ACCEPTED;
     }
 }
