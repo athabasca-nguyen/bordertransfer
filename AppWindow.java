@@ -53,6 +53,7 @@ class AppWindow extends JFrame {
     private void send(String typed) {
         draft.amount = typed;
         String problem = InputChecks.amountError(draft);
+        if (problem == null && !InputChecks.enoughMoney(draft)) problem = "There is not enough money in this account.";
         if (problem != null) {
             Dialogs.message(this, "Please check the amount", problem);
             return;                                                 // nothing is sent

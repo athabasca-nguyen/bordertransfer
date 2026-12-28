@@ -13,4 +13,10 @@ class InputChecks {
 
         return null;
     }
+
+    // True if the account can pay the total. A bad amount has its own message, so it is not judged here.
+    static boolean enoughMoney(Transfer draft) {
+        if (amountError(draft) != null) return true;
+        return draft.from.balance.compareTo(draft.totalTaken()) >= 0;
+    }
 }
