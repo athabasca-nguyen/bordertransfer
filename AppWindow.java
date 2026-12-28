@@ -13,6 +13,7 @@ import javax.swing.border.EmptyBorder;
  */
 class AppWindow extends JFrame {
 
+    Bank bank = new Bank();                                     // the demo bank
     Transfer draft = new Transfer();                            // the transfer being created
 
     AppWindow() {
@@ -32,6 +33,7 @@ class AppWindow extends JFrame {
 
         JPanel body = Layout.column(
                 new JLabel("BorderTransfer"),
+                new JLabel("From: " + bank.accounts.get(0).shortName()),
                 new JLabel("How much do you want to send, in USD?"),
                 amountBox,
                 sendButton);
