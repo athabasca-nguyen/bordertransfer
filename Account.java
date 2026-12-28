@@ -21,4 +21,10 @@ class Account {
     String shortName() {
         return name + " (" + currency + ") ..." + last4;
     }
+
+    // For example: Saving (CAD) ...3309    CAD 2,500.00 available
+    @Override
+    public String toString() {
+        return shortName() + "    " + TextTools.money(currency, balance) + " available";
+    }
 }
