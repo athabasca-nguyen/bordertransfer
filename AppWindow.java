@@ -27,6 +27,8 @@ class AppWindow extends JFrame {
     }
 
     void render() {
+        Look.useTextSizeEverywhere();
+
         JPanel top = Layout.row(
                 Labels.bold("BorderTransfer", 22, Look.NAVY),
                 pageButton("Send money", 'M', false),
