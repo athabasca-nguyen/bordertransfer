@@ -17,6 +17,7 @@ class AppWindow extends JFrame {
     Bank bank = new Bank();                                     // the demo bank
     Transfer draft = newDraft();                                // the transfer being created
     boolean inHistory = false;                                  // true: History page, false: Send money page
+    final Form form = new Form();                               // makes the text boxes
 
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
