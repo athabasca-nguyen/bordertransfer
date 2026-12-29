@@ -1,7 +1,15 @@
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
+
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.border.Border;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicButtonUI;
 
 /**
@@ -33,5 +41,37 @@ class Controls {
         button.setBackground(filled ? Look.NAVY : Color.WHITE);
         button.setForeground(filled ? Color.WHITE : Look.NAVY);
         button.setFont(button.getFont().deriveFont(filled ? Font.BOLD : Font.PLAIN));
+        focusRing(button);
+    }
+
+    // The usual case: the ring is drawn on the control itself
+    static void focusRing(JComponent control) {
+        focusRing(control, control);
+    }
+
+    // A thick orange ring shows where the keyboard is.
+    // "control" is the part the keyboard moves to, "drawOn" is the part that gets the ring.
+    static void focusRing(JComponent control, JComponent drawOn) {
+        Border space = new EmptyBorder(Look.px(6), Look.px(10), Look.px(6), Look.px(10));
+
+        // Both borders are 3 pixels thick (2 empty + 1 line, or 3 orange), so nothing jumps
+        Border thinLine = new CompoundBorder(new EmptyBorder(2, 2, 2, 2), new LineBorder(Look.LINE));
+        Border normal = new CompoundBorder(thinLine, space);
+        Border orange = new CompoundBorder(new LineBorder(Look.FOCUS, 3), space);
+
+        drawOn.setBorder(normal);
+
+        // Runs when the keyboard arrives at the control, or leaves it
+        control.addFocusListener(new FocusListener() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                drawOn.setBorder(orange);
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                drawOn.setBorder(normal);
+            }
+        });
     }
 }
