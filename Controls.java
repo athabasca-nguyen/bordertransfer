@@ -14,6 +14,11 @@ class Controls {
         return makeButton(text, shortcut, true, action);
     }
 
+    // Every other button, white with dark blue words
+    static JButton button(String text, char shortcut, Runnable action) {
+        return makeButton(text, shortcut, false, action);
+    }
+
     private static JButton makeButton(String text, char shortcut, boolean filled, Runnable action) {
         JButton button = new JButton(text);
         button.setMnemonic(shortcut);

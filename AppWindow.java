@@ -1,8 +1,9 @@
 import java.awt.BorderLayout;
 import java.awt.Color;
 
+import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -13,6 +14,7 @@ class AppWindow extends JFrame {
 
     Bank bank = new Bank();                                     // the demo bank
     Transfer draft = newDraft();                                // the transfer being created
+    boolean inHistory = false;                                  // true: History page, false: Send money page
 
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
@@ -25,16 +27,16 @@ class AppWindow extends JFrame {
     }
 
     void render() {
-        JPanel body = Layout.column(
+        JPanel top = Layout.row(
                 Labels.bold("BorderTransfer", 22, Look.NAVY),
-                new AmountScreen(this).build());
+                pageButton("Send money", 'M', false),
+                pageButton("History", 'H', true));
 
-        // One line for each sent transfer
-        for (Transfer transfer : bank.history) {
-            Layout.add(body, new JLabel(transfer.date + ", " + transfer.reference + ", "
-                    + TextTools.money("USD", transfer.totalTaken()) + ", " + transfer.status));
-        }
+        JComponent screen;
+        if (inHistory) screen = new HistoryScreen(this).build();
+        else screen = new AmountScreen(this).build();
 
+        JPanel body = Layout.column(top, screen);
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
 
         JPanel page = new JPanel(new BorderLayout());
@@ -44,6 +46,15 @@ class AppWindow extends JFrame {
         setContentPane(page);
         revalidate();                                               
         repaint();                                                  
+    }
+
+    // One of the two buttons at the top: "Send money" or "History"
+    private JButton pageButton(String text, char shortcut, boolean opensHistory) {
+        JButton button = Controls.button(text, shortcut, () -> {
+            inHistory = opensHistory;
+            render();
+        });
+        return button;
     }
 
     // An empty transfer, paid from the first USD account
