@@ -21,10 +21,9 @@ class AmountScreen {
         JPanel form = Layout.column(Labels.bold("How much do you want to send?", 24, Look.NAVY));
 
         Layout.add(form, new JLabel("From: " + draft.from));
-        Layout.add(form, new JLabel("Amount to send, in USD"));
         JTextField amountBox = new JTextField(16);                  // 16 letters wide
         Controls.focusRing(amountBox);
-        Layout.add(form, amountBox);
+        Layout.add(form, Controls.withTitle("Amount to send, in USD", 'A', amountBox));
         Layout.add(form, Labels.text("For example 250.00. Fee " + TextTools.money("USD", Bank.FEE) + ". Limit "
                 + TextTools.money("USD", Bank.LIMIT) + " for each transfer.", 13, Look.GREY));
 

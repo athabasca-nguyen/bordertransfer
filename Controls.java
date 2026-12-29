@@ -6,6 +6,8 @@ import java.awt.event.FocusListener;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
@@ -42,6 +44,16 @@ class Controls {
         button.setForeground(filled ? Color.WHITE : Look.NAVY);
         button.setFont(button.getFont().deriveFont(filled ? Font.BOLD : Font.PLAIN));
         focusRing(button);
+    }
+
+    // Puts a small grey title above a control, such as a text box
+    static JPanel withTitle(String title, char shortcut, JComponent control) {
+        JLabel label = new JLabel(title);
+        label.setForeground(Look.GREY);
+        label.setFont(label.getFont().deriveFont(Font.BOLD));
+        label.setDisplayedMnemonic(shortcut);
+        label.setLabelFor(control);                                 // Alt + the letter jumps to the control
+        return Layout.column(label, control);
     }
 
     // The usual case: the ring is drawn on the control itself
