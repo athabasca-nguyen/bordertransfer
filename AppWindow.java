@@ -1,10 +1,12 @@
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 /**
@@ -19,6 +21,7 @@ class AppWindow extends JFrame {
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
         setSize(1120, 760);
+        setMinimumSize(new Dimension(720, 560));                    // the window cannot get smaller than this
         setLocationRelativeTo(null);                                // the middle of the monitor
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);                    // the X ends the whole program
@@ -45,7 +48,10 @@ class AppWindow extends JFrame {
         page.setBackground(Color.WHITE);
         page.add(body, BorderLayout.NORTH);                         // Keeps components at the top
 
-        setContentPane(page);
+        JScrollPane scroll = new JScrollPane(page);                 // adds scroll bars when the page is too big
+        scroll.setBorder(null);
+        scroll.getVerticalScrollBar().setUnitIncrement(24);         // makes the mouse wheel scroll faster
+        setContentPane(scroll);
         revalidate();                                               
         repaint();                                                  
     }
