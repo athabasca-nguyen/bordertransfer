@@ -54,6 +54,9 @@ class AppWindow extends JFrame {
             inHistory = opensHistory;
             render();
         });
+
+        // The page you are on has bold, underlined words, so it is not marked by colour alone
+        if (inHistory == opensHistory) button.setText("<html><b><u>" + text + "</u></b></html>");
         return button;
     }
 
