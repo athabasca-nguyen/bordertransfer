@@ -27,9 +27,8 @@ class AmountScreen {
         Layout.add(form, Labels.text("For example 250.00. Fee " + TextTools.money("USD", Bank.FEE) + ". Limit "
                 + TextTools.money("USD", Bank.LIMIT) + " for each transfer.", 13, Look.GREY));
 
-        JButton sendButton = new JButton("Send");
-        sendButton.addActionListener(e -> send(amountBox.getText()));
-        Layout.add(form, sendButton);
+        JButton sendButton = Controls.mainButton("Send", 'S', () -> send(amountBox.getText()));
+        Layout.add(form, Layout.row(sendButton));
         return form;
     }
 

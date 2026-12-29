@@ -1,3 +1,4 @@
+import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -8,6 +9,14 @@ import javax.swing.JPanel;
  * Layout helpers for the BorderTransfer program
  */
 class Layout {
+
+    // Left to right, and every item keeps its own size.
+    static JPanel row(JComponent... items) {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));       // 6 pixels between items
+        panel.setOpaque(false);
+        for (JComponent item : items) panel.add(item);
+        return panel;
+    }
 
     // Top to bottom, and every item is as wide as the column.
     static JPanel column(JComponent... items) {
