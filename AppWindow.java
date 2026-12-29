@@ -32,9 +32,9 @@ class AppWindow extends JFrame {
         sendButton.addActionListener(e -> send(amountBox.getText()));
 
         JPanel body = Layout.column(
-                new JLabel("BorderTransfer"),
+                Labels.bold("BorderTransfer", 22, Look.NAVY),
                 new JLabel("From: " + draft.from),
-                new JLabel("How much do you want to send, in USD?"),
+                Labels.text("How much do you want to send, in USD?", 16, Look.GREY),
                 amountBox,
                 sendButton);
 

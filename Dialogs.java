@@ -13,7 +13,7 @@ class Dialogs {
 
     // A bold title, an empty line, then the text. It wraps, so the box never gets too wide.
     private static JLabel words(String title, String text) {
-        int width = 330;
+        int width = Math.min(Look.px(330), 560);                    // grows with the text, up to 560
         return new JLabel("<html><body style='width:" + width + "px'>"
                 + "<b>" + title + "</b><br><br>" + text + "</body></html>");
     }
