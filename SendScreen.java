@@ -17,11 +17,11 @@ class SendScreen {
     JComponent build() {
         if (app.step == AppWindow.RESULT) return new ResultScreen(app).build();
 
-        JComponent screen;
-        if (app.step == AppWindow.AMOUNT) screen = new AmountScreen(app).build();
-        else if (app.step == AppWindow.RECIPIENT) screen = new RecipientScreen(app).build();
-        else screen = new ReviewScreen(app).build();
-        return Layout.column(stepBar(), screen);
+        StepScreen screen;
+        if (app.step == AppWindow.AMOUNT) screen = new AmountScreen(app);
+        else if (app.step == AppWindow.RECIPIENT) screen = new RecipientScreen(app);
+        else screen = new ReviewScreen(app);
+        return Layout.column(stepBar(), screen.build());
     }
 
     // Shows where you are, what is done and what is left

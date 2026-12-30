@@ -5,16 +5,13 @@ import javax.swing.JPanel;
 /**
  * The page where you check everything before the money is sent
  */
-class ReviewScreen {
-
-    private final AppWindow app;                                    // the main window
-    private final Transfer draft;                                   // the transfer being created
+class ReviewScreen extends StepScreen {
 
     ReviewScreen(AppWindow app) {
-        this.app = app;
-        this.draft = app.draft;
+        super(app);                                                 // StepScreen keeps app and draft
     }
 
+    @Override
     JComponent build() {
         // One reference for each transfer. Coming back to this page does not make a second one.
         if (draft.reference == null) draft.reference = app.bank.newReference();
@@ -33,6 +30,7 @@ class ReviewScreen {
         Layout.add(form, Layout.row(
                 changeAmount,
                 Controls.button("Change recipient", 'R', () -> app.go(AppWindow.RECIPIENT)),
+                startOverButton(),
                 Controls.mainButton("Send " + total + " \u2192", 'S', () -> send())));         // \u2192 is an arrow
         return form;
     }

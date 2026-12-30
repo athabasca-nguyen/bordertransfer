@@ -5,16 +5,13 @@ import javax.swing.JPanel;
 /**
  * The page where you type the amount
  */
-class AmountScreen {
-
-    private final AppWindow app;                                    // the main window
-    private final Transfer draft;                                   // the transfer being created
+class AmountScreen extends StepScreen {
 
     AmountScreen(AppWindow app) {
-        this.app = app;
-        this.draft = app.draft;
+        super(app);                                                 // StepScreen keeps app and draft
     }
 
+    @Override
     JComponent build() {
         JPanel form = Layout.column(Labels.bold("How much do you want to send?", 24, Look.NAVY));
 
@@ -24,7 +21,7 @@ class AmountScreen {
                 + TextTools.money("USD", Bank.LIMIT) + " for each transfer.", 13, Look.GREY));
 
         JButton next = Controls.mainButton("Continue \u2192", 'C', () -> goOn());       // \u2192 is an arrow
-        Layout.add(form, Layout.row(next));
+        Layout.add(form, Layout.row(next, startOverButton()));
         return form;
     }
 

@@ -4,16 +4,13 @@ import javax.swing.JPanel;
 /**
  * The page where you type who gets the money
  */
-class RecipientScreen {
-
-    private final AppWindow app;                                    // the main window
-    private final Transfer draft;                                   // the transfer being created
+class RecipientScreen extends StepScreen {
 
     RecipientScreen(AppWindow app) {
-        this.app = app;
-        this.draft = app.draft;
+        super(app);                                                 // StepScreen keeps app and draft
     }
 
+    @Override
     JComponent build() {
         JPanel form = Layout.column(Labels.bold("Who gets the money?", 24, Look.NAVY));
 
@@ -22,7 +19,8 @@ class RecipientScreen {
 
         Layout.add(form, Layout.row(
                 Controls.button("\u2190 Back", 'B', () -> app.go(AppWindow.AMOUNT)),                        // \u2190 is a left arrow
-                Controls.mainButton("Continue to review \u2192", 'C', () -> app.go(AppWindow.REVIEW))));      // \u2192 is an arrow
+                Controls.mainButton("Continue to review \u2192", 'C', () -> app.go(AppWindow.REVIEW)),        // \u2192 is an arrow
+                startOverButton()));
         return form;
     }
 }
