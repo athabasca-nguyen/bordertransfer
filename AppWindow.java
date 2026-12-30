@@ -100,4 +100,13 @@ class AppWindow extends JFrame {
     void startFresh() {
         beginWith(newDraft());
     }
+
+    // Runs when "Start over" is pressed. It asks first, unless nothing was typed yet.
+    void startOver() {
+        if (draft.isEmpty() || Dialogs.confirm(this, "Start over?",
+                "This clears the amount and the recipient details you typed.",
+                "Clear and start over", "Keep my details")) {
+            startFresh();
+        }
+    }
 }

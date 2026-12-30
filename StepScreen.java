@@ -18,8 +18,8 @@ abstract class StepScreen {
     // Draws the page
     abstract JComponent build();
 
-    // Clears everything and goes back to step 1
+    // Asks first, then clears everything and goes back to step 1
     JButton startOverButton() {
-        return Controls.button("Start over", 'O', () -> app.startFresh());
+        return Controls.button("Start over", 'O', () -> app.startOver());
     }
 }

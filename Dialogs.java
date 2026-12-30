@@ -6,6 +6,15 @@ import javax.swing.JOptionPane;
  */
 class Dialogs {
 
+    // Asks a question with two buttons. True only if the "yes" button was pressed.
+    // The "no" button is the default, so pressing Enter too fast does no harm.
+    static boolean confirm(AppWindow app, String title, String text, String yes, String no) {
+        Object[] choices = {yes, no};
+        int picked = JOptionPane.showOptionDialog(app, words(title, text), title, JOptionPane.DEFAULT_OPTION,
+                JOptionPane.PLAIN_MESSAGE, null, choices, no);
+        return picked == 0;                                         // 0 is the "yes" button, closing the box gives -1
+    }
+
     // Shows a message with an OK button.
     static void message(AppWindow app, String title, String text) {
         JOptionPane.showMessageDialog(app, words(title, text), title, JOptionPane.PLAIN_MESSAGE);

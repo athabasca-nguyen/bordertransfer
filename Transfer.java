@@ -33,4 +33,10 @@ class Transfer {
     BigDecimal totalTaken() {
         return amountSent().add(Bank.FEE);
     }
+
+    // True if nothing was typed yet, so nothing is lost by starting over
+    boolean isEmpty() {
+        String everythingTyped = amount + name;
+        return everythingTyped.trim().isEmpty();
+    }
 }
