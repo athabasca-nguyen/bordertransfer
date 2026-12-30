@@ -1,3 +1,4 @@
+import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -6,9 +7,11 @@ import javax.swing.JPanel;
  */
 class ResultScreen {
 
+    private final AppWindow app;                                    // the main window
     private final Transfer transfer;                                // the transfer that was just sent
 
     ResultScreen(AppWindow app) {
+        this.app = app;
         this.transfer = app.draft;
     }
 
@@ -22,6 +25,12 @@ class ResultScreen {
 
         return Layout.column(
                 Labels.bold(title, 24, Look.NAVY),
-                Labels.text(Status.meaning(transfer.status), 16, Look.NAVY));
+                Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
+                Layout.row(newTransferButton()));
+    }
+
+    // Goes back to step 1 with an empty box
+    private JButton newTransferButton() {
+        return Controls.button("Start a new transfer", 'N', () -> app.startFresh());
     }
 }

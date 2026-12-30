@@ -62,6 +62,13 @@ class AppWindow extends JFrame {
         repaint();                                                  
     }
 
+    // Goes to a step of "Send money"
+    void go(int newStep) {
+        step = newStep;
+        inHistory = false;
+        render();
+    }
+
     // One of the two buttons at the top: "Send money" or "History"
     private JButton pageButton(String text, char shortcut, boolean opensHistory) {
         JButton button = Controls.button(text, shortcut, () -> {
@@ -79,5 +86,16 @@ class AppWindow extends JFrame {
         Transfer transfer = new Transfer();
         transfer.from = bank.firstAccount("USD");
         return transfer;
+    }
+
+    // Begins step 1 with this transfer
+    void beginWith(Transfer transfer) {
+        draft = transfer;
+        go(AMOUNT);
+    }
+
+    // Begins step 1 with an empty box
+    void startFresh() {
+        beginWith(newDraft());
     }
 }
