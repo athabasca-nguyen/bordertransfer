@@ -26,7 +26,13 @@ class ResultScreen {
         return Layout.column(
                 Labels.bold(title, 24, Look.NAVY),
                 Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
+                Labels.facts("Total taken", totalTaken()),
                 Layout.row(newTransferButton()));
+    }
+
+    // The amount plus the fee, for example: USD 255.00
+    private String totalTaken() {
+        return TextTools.money("USD", transfer.totalTaken());
     }
 
     // Goes back to step 1 with an empty box

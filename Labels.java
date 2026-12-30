@@ -1,6 +1,12 @@
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 /**
  * Puts words on the screen
@@ -39,5 +45,25 @@ class Labels {
         label.setFont(font);
         label.setForeground(color);
         return label;
+    }
+
+    // A small list with a thin border. The words go in as name, value, name, value, and so on.
+    // For example: facts("From", "Saving", "To", "Leah Owens")
+    static JPanel facts(String... items) {
+        JPanel list = Layout.column();
+        for (int i = 0; i < items.length; i += 2) {         // i goes 0, 2, 4, ... one jump for each pair
+            JLabel name = bold(items[i], 14, Look.GREY);
+            JLabel value = text(items[i + 1], 15, Look.NAVY);
+            name.setPreferredSize(new Dimension(Look.px(150), name.getPreferredSize().height));     // same width, so the values line up
+            Layout.add(list, Layout.row(name, value));
+        }
+        return box(list);
+    }
+
+    // Draws a thin border around something
+    static JPanel box(JComponent inside) {
+        JPanel panel = Layout.column(inside);
+        panel.setBorder(new CompoundBorder(new LineBorder(Look.LINE), new EmptyBorder(6, 10, 6, 10)));
+        return panel;
     }
 }
