@@ -26,7 +26,9 @@ class ResultScreen {
         return Layout.column(
                 Labels.bold(title, 24, Look.NAVY),
                 Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
-                Labels.facts("Total taken", totalTaken()),
+                Labels.facts(
+                        "Total taken", totalTaken(),
+                        "To", transfer.name),
                 Layout.row(newTransferButton()));
     }
 

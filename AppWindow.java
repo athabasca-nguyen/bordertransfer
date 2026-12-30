@@ -16,6 +16,7 @@ class AppWindow extends JFrame {
 
     // The steps of sending money. A name is easier to read than a bare 1 or 4.
     static final int AMOUNT = 1;
+    static final int RECIPIENT = 2;
     static final int REVIEW = 3;
     static final int RESULT = 4;
 

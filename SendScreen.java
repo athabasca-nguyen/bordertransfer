@@ -13,6 +13,7 @@ class SendScreen {
 
     JComponent build() {
         if (app.step == AppWindow.RESULT) return new ResultScreen(app).build();
+        if (app.step == AppWindow.RECIPIENT) return new RecipientScreen(app).build();
         if (app.step == AppWindow.REVIEW) return new ReviewScreen(app).build();
         return new AmountScreen(app).build();
     }

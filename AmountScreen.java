@@ -32,7 +32,7 @@ class AmountScreen {
     private void goOn() {
         String problem = InputChecks.amountError(draft);
         if (problem == null && !InputChecks.enoughMoney(draft)) problem = "There is not enough money in this account.";
-        if (problem == null) app.go(AppWindow.REVIEW);
+        if (problem == null) app.go(AppWindow.RECIPIENT);
         else Dialogs.message(app, "Please check the amount", problem);
     }
 }

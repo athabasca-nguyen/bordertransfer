@@ -6,7 +6,7 @@ import java.time.LocalDate;
  */
 class Transfer {
 
-    // The number of the transfer, for example "BT-1005". It is empty (null) until the transfer is sent.
+    // The number of the transfer, for example "BT-1005". It is empty (null) until the check page opens.
     String reference;
 
     // Today, for example "2026-12-28"
@@ -17,6 +17,9 @@ class Transfer {
 
     // The amount to send
     String amount = "";
+
+    // The recipient's name
+    String name = "";
 
     // The account that pays
     Account from;

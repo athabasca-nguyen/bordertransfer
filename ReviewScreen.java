@@ -22,6 +22,7 @@ class ReviewScreen {
                 Labels.bold("Check everything, then send", 24, Look.NAVY),
                 Labels.facts(
                         "From", draft.from.shortName(),
+                        "To", draft.name,
                         "Reference", draft.reference));
 
         // The button says how much will leave the account
