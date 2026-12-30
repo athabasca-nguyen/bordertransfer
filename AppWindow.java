@@ -14,9 +14,14 @@ import javax.swing.border.EmptyBorder;
  */
 class AppWindow extends JFrame {
 
+    // The steps of sending money. A name is easier to read than a bare 1 or 4.
+    static final int AMOUNT = 1;
+    static final int RESULT = 4;
+
     Bank bank = new Bank();                                     // the demo bank
     Transfer draft = newDraft();                                // the transfer being created
     boolean inHistory = false;                                  // true: History page, false: Send money page
+    int step = AMOUNT;                                          // which step of "Send money" is showing
     final Form form = new Form();                               // makes the text boxes
 
     AppWindow() {
@@ -40,7 +45,7 @@ class AppWindow extends JFrame {
 
         JComponent screen;
         if (inHistory) screen = new HistoryScreen(this).build();
-        else screen = new AmountScreen(this).build();
+        else screen = new SendScreen(this).build();
 
         JPanel body = Layout.column(top, screen);
         body.setBorder(new EmptyBorder(12, 22, 22, 22)); 
@@ -70,7 +75,7 @@ class AppWindow extends JFrame {
     }
 
     // An empty transfer, paid from the first USD account
-    Transfer newDraft() {
+    private Transfer newDraft() {
         Transfer transfer = new Transfer();
         transfer.from = bank.firstAccount("USD");
         return transfer;

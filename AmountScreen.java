@@ -40,10 +40,7 @@ class AmountScreen {
         }
         draft.reference = app.bank.newReference();
         app.bank.send(draft);
-        Dialogs.message(app, draft.reference + " is " + draft.status, "You sent " + TextTools.money("USD", draft.amountSent()) + "."
-                + "<br>Total taken: " + TextTools.money("USD", draft.totalTaken())
-                + "<br><br>" + Status.meaning(draft.status));
-        app.draft = app.newDraft();                                 // ready for the next transfer
+        app.step = AppWindow.RESULT;                                // show the answer on its own page
         app.render();
     }
 }
