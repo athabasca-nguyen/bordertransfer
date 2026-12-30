@@ -21,6 +21,7 @@ class RecipientScreen {
                 typed -> draft.name = typed));                      // saved after every key
 
         Layout.add(form, Layout.row(
+                Controls.button("\u2190 Back", 'B', () -> app.go(AppWindow.AMOUNT)),                        // \u2190 is a left arrow
                 Controls.mainButton("Continue to review \u2192", 'C', () -> app.go(AppWindow.REVIEW))));      // \u2192 is an arrow
         return form;
     }

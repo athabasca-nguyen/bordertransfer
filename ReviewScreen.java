@@ -1,3 +1,4 @@
+import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -25,9 +26,13 @@ class ReviewScreen {
                         "To", draft.name,
                         "Reference", draft.reference));
 
+        JButton changeAmount = Controls.button("Change amount", 'A', () -> app.go(AppWindow.AMOUNT));
+
         // The button says how much will leave the account
         String total = TextTools.money("USD", draft.totalTaken());
         Layout.add(form, Layout.row(
+                changeAmount,
+                Controls.button("Change recipient", 'R', () -> app.go(AppWindow.RECIPIENT)),
                 Controls.mainButton("Send " + total + " \u2192", 'S', () -> send())));         // \u2192 is an arrow
         return form;
     }
