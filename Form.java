@@ -91,7 +91,7 @@ class Form {
         fields.clear();
     }
 
-    // Puts the cursor in the first field of the page
+    // Puts the cursor in the first box with a mistake, or in the first box of the page
     void focusBestField() {
         JComponent best = bestField();
 
@@ -99,9 +99,13 @@ class Form {
         if (best != null) SwingUtilities.invokeLater(() -> best.requestFocusInWindow());
     }
 
-    // The first field, or null if the page has none
+    // The first box with a mistake. If there are no mistakes, the first box. null if the page has none.
     private JComponent bestField() {
         if (fields.isEmpty()) return null;
+        if (!errors.isEmpty()) {
+            String firstError = errors.keySet().iterator().next();  // the errors are in the same order as the page
+            if (fields.containsKey(firstError)) return fields.get(firstError);
+        }
         return fields.values().iterator().next();
     }
 }
