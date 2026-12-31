@@ -1,3 +1,5 @@
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import javax.swing.JPanel;
@@ -10,10 +12,15 @@ import javax.swing.event.DocumentListener;
  */
 class Form {
 
-    // A title with a text box under it. "save" is the code that stores the typed text.
+    // The key of a box and the message to show under it. Empty when everything is fine.
+    final Map<String, String> errors = new LinkedHashMap<>();
+
+    // A title, a text box and, if needed, the error right under it. "save" is the code that stores the typed text.
     JPanel textBox(String key, String title, String value, char shortcut, Consumer<String> save) {
         JTextField box = new JTextField(value, 16);                 // at least 16 letters wide
-        return prepare(key, title, box, shortcut, save);
+        JPanel panel = prepare(key, title, box, shortcut, save);
+        addErrorMessage(key, box, panel);
+        return panel;
     }
 
     // Saves the text after every key, then adds the orange ring and the title
@@ -35,5 +42,13 @@ class Form {
         });
         Controls.focusRing(box);
         return Controls.withTitle(title, shortcut, box);
+    }
+
+    // Adds the error under the box, if this box has one
+    private void addErrorMessage(String key, JTextField box, JPanel panel) {
+        if (!errors.containsKey(key)) return;
+        String message = errors.get(key);
+        Layout.add(panel, Labels.bold("\u26A0 " + message, 14, Look.RED));      // \u26A0 is a warning sign, so it is not marked by colour alone
+        box.getAccessibleContext().setAccessibleDescription(message);           // read aloud by screen readers
     }
 }

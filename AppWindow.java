@@ -68,13 +68,25 @@ class AppWindow extends JFrame {
     void go(int newStep) {
         step = newStep;
         inHistory = false;
+        form.errors.clear();
         render();
+    }
+
+    // Checks what was typed on a step. True if everything is fine.
+    // If something is wrong, the messages are drawn. Nothing that was typed is ever cleared.
+    boolean check(int whichStep) {
+        form.errors.clear();
+        if (whichStep == AMOUNT) form.errors.putAll(InputChecks.checkAmountStep(draft));
+
+        if (!form.errors.isEmpty()) render();
+        return form.errors.isEmpty();
     }
 
     // One of the two buttons at the top: "Send money" or "History"
     private JButton pageButton(String text, char shortcut, boolean opensHistory) {
         JButton button = Controls.button(text, shortcut, () -> {
             inHistory = opensHistory;
+            form.errors.clear();
             render();
         });
 

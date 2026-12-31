@@ -20,16 +20,10 @@ class AmountScreen extends StepScreen {
         Layout.add(form, Labels.text("For example 250.00. Fee " + TextTools.money("USD", Bank.FEE) + ". Limit "
                 + TextTools.money("USD", Bank.LIMIT) + " for each transfer.", 13, Look.GREY));
 
-        JButton next = Controls.mainButton("Continue \u2192", 'C', () -> goOn());       // \u2192 is an arrow
+        JButton next = Controls.mainButton("Continue \u2192", 'C', () -> {              // \u2192 is an arrow
+            if (app.check(AppWindow.AMOUNT)) app.go(AppWindow.RECIPIENT);
+        });
         Layout.add(form, Layout.row(next, startOverButton()));
         return form;
-    }
-
-    // Runs when Continue is pressed
-    private void goOn() {
-        String problem = InputChecks.amountError(draft);
-        if (problem == null && !InputChecks.enoughMoney(draft)) problem = "There is not enough money in this account.";
-        if (problem == null) app.go(AppWindow.RECIPIENT);
-        else Dialogs.message(app, "Please check the amount", problem);
     }
 }

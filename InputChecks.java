@@ -1,3 +1,6 @@
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Input check helpers for the BorderTransfer program.
  */
@@ -27,5 +30,19 @@ class InputChecks {
     static boolean enoughMoney(Transfer draft) {
         if (amountError(draft) != null) return true;
         return draft.from.balance.compareTo(draft.totalTaken()) >= 0;
+    }
+
+    // Checks step 1. The answer is a list of pairs: the key of the box, and the message to show under it.
+    // The list is empty when everything is fine. A LinkedHashMap keeps the same order as the page.
+    static Map<String, String> checkAmountStep(Transfer draft) {
+        Map<String, String> problems = new LinkedHashMap<>();
+        addProblem(problems, "amount", amountError(draft));
+        addProblem(problems, "amount", enoughMoney(draft) ? null : "There is not enough money in this account.");
+        return problems;
+    }
+
+    // Adds a message to the list. null means there is no problem.
+    private static void addProblem(Map<String, String> problems, String key, String message) {
+        if (message != null) problems.put(key, message);
     }
 }
