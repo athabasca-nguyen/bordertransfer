@@ -25,6 +25,10 @@ class RecipientScreen extends StepScreen {
         Layout.add(form, app.form.secretBox("accountNumber", "Account number" + length, draft.accountNumber, 'U',
                 typed -> draft.accountNumber = typed));
 
+        // Be honest about what the checks can and cannot do
+        Layout.add(form, Labels.text("BorderTransfer only checks that these numbers have the right format. It cannot"
+                + " confirm who owns the account, so copy them carefully.", 13, Look.GREY));
+
         Layout.add(form, Layout.row(
                 Controls.button("\u2190 Back", 'B', () -> app.go(AppWindow.AMOUNT)),                        // \u2190 is a left arrow
                 Controls.mainButton("Continue to review \u2192", 'C', () -> {                               // \u2192 is an arrow

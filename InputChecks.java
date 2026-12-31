@@ -49,6 +49,9 @@ class InputChecks {
     static Map<String, String> checkRecipientStep(Transfer draft) {
         Map<String, String> problems = new LinkedHashMap<>();
         addProblem(problems, "name", nameError(draft.name));
+        addProblem(problems, "bankCode", digitsError("institution number", draft.bankCode, 3, 3));
+        addProblem(problems, "transit", digitsError("transit number", draft.transit, 5, 5));
+        addProblem(problems, "accountNumber", digitsError("account number", draft.accountNumber, 7, 12));
         return problems;
     }
 
@@ -56,6 +59,20 @@ class InputChecks {
     private static String nameError(String name) {
         if (name.trim().matches(NAME_PATTERN)) return null;
         return "Enter the full name on the account. Use letters only.";
+    }
+
+    // The message for a bad bank number, or null if it is fine. "what" is the name of the number.
+    // "min" and "max" are the fewest and the most digits allowed.
+    private static String digitsError(String what, String typed, int min, int max) {
+        String digits = TextTools.removeSpacesAndDashes(typed);
+        String need = min == max ? "" + min : min + " to " + max;   // "3" or "7 to 12"
+
+        if (digits.isEmpty()) return "Enter the " + what + ". It has " + need + " digits.";
+        if (!digits.matches("[0-9]+")) return "The " + what + " can only have digits, 0 to 9.";
+        if (digits.length() < min || digits.length() > max) {
+            return "The " + what + " needs " + need + " digits. You entered " + digits.length() + ".";
+        }
+        return null;
     }
 
     // Adds a message to the list. null means there is no problem.
