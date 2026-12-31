@@ -9,6 +9,10 @@ class InputChecks {
     // Up to 9 digits, or digits with a comma
     private static final String AMOUNT_PATTERN = "(\\d{1,9}|\\d{1,3}(,\\d{3}){1,2})(\\.\\d{1,2})?";
 
+    // Starts with a letter, then 1 to 59 more letters, spaces, dots, apostrophes or dashes.
+    // \\p{L} means a letter in any language, so letters with accents are fine too.
+    private static final String NAME_PATTERN = "[\\p{L}][\\p{L} .'-]{1,59}";
+
     static String amountError(Transfer draft) {
         String typed = draft.amount.replaceAll("[$\\s]", "");       // spaces and $ are ok
         if (typed.isEmpty()) return "Enter an amount, for example 250.00.";
@@ -39,6 +43,19 @@ class InputChecks {
         addProblem(problems, "amount", amountError(draft));
         addProblem(problems, "amount", enoughMoney(draft) ? null : "There is not enough money in this account.");
         return problems;
+    }
+
+    // Checks step 2. The list is empty when everything is fine.
+    static Map<String, String> checkRecipientStep(Transfer draft) {
+        Map<String, String> problems = new LinkedHashMap<>();
+        addProblem(problems, "name", nameError(draft.name));
+        return problems;
+    }
+
+    // The message for a bad name, or null if the name is fine
+    private static String nameError(String name) {
+        if (name.trim().matches(NAME_PATTERN)) return null;
+        return "Enter the full name on the account. Use letters only.";
     }
 
     // Adds a message to the list. null means there is no problem.

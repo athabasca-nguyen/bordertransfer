@@ -80,6 +80,7 @@ class AppWindow extends JFrame {
     boolean check(int whichStep) {
         form.errors.clear();
         if (whichStep == AMOUNT) form.errors.putAll(InputChecks.checkAmountStep(draft));
+        else form.errors.putAll(InputChecks.checkRecipientStep(draft));
 
         if (!form.errors.isEmpty()) render();
         return form.errors.isEmpty();
