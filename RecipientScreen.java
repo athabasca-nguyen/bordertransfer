@@ -15,6 +15,13 @@ class RecipientScreen extends StepScreen {
     JComponent build() {
         JPanel form = Layout.column(Labels.bold("Who gets the money?", 24, Look.NAVY));
 
+        // After a failed check, say how many boxes need fixing
+        int problems = app.form.errors.size();
+        if (problems > 0) {
+            String things = problems == 1 ? " thing" : " things";
+            Layout.add(form, Labels.bold("\u26A0 " + problems + things + " to fix before review", 15, Look.RED));   // \u26A0 is a warning sign
+        }
+
         Layout.add(form, app.form.textBox("name", "Recipient's full name", draft.name, 'N',
                 typed -> draft.name = typed));                      // saved after every key
 
