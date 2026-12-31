@@ -20,8 +20,10 @@ class ReviewScreen extends StepScreen {
                 Labels.bold("Check everything, then send", 24, Look.NAVY),
                 Labels.facts(
                         "From", draft.from.shortName(),
-                        "To", draft.name,
-                        "Reference", draft.reference));
+                        "To", draft.name + ", account ..." + draft.last4(),
+                        "Reference", draft.reference),
+                Labels.box(Labels.text("Only the number format was checked. Make sure this is " + draft.name
+                        + "'s account.", 14, Look.NAVY)));
 
         // The keyboard starts on "Change amount", not on Send, so nobody sends by accident
         JButton changeAmount = Controls.button("Change amount", 'A', () -> app.go(AppWindow.AMOUNT));

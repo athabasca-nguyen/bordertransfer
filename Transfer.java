@@ -37,6 +37,13 @@ class Transfer {
         return amountSent().add(Bank.FEE);
     }
 
+    // The last 4 digits of the account number. The full number is not shown again, to keep it private.
+    String last4() {
+        String digits = TextTools.removeSpacesAndDashes(accountNumber);
+        int start = Math.max(0, digits.length() - 4);               // never below 0, even for a very short number
+        return digits.substring(start);
+    }
+
     // True if nothing was typed yet, so nothing is lost by starting over
     boolean isEmpty() {
         String everythingTyped = amount + name + accountNumber;

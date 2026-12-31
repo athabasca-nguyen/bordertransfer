@@ -9,10 +9,12 @@ class ResultScreen {
 
     private final AppWindow app;                                    // the main window
     private final Transfer transfer;                                // the transfer that was just sent
+    private final String recipient;                                 // for example: Daniel Park, account ending 4567
 
     ResultScreen(AppWindow app) {
         this.app = app;
         this.transfer = app.draft;
+        this.recipient = transfer.name + ", account ending " + transfer.last4();
     }
 
     JComponent build() {
@@ -28,7 +30,7 @@ class ResultScreen {
                 Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
                 Labels.facts(
                         "Total taken", totalTaken(),
-                        "To", transfer.name),
+                        "To", recipient),
                 Layout.row(newTransferButton()));
     }
 
