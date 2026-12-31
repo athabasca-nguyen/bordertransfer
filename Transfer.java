@@ -21,6 +21,12 @@ class Transfer {
     // The recipient's name
     String name = "";
 
+    // The institution number, which says which bank it is
+    String bankCode = "";
+
+    // The transit number, which says which branch of the bank it is
+    String transit = "";
+
     // The recipient's account number
     String accountNumber = "";
 
@@ -46,7 +52,7 @@ class Transfer {
 
     // True if nothing was typed yet, so nothing is lost by starting over
     boolean isEmpty() {
-        String everythingTyped = amount + name + accountNumber;
+        String everythingTyped = amount + name + bankCode + transit + accountNumber;
         return everythingTyped.trim().isEmpty();
     }
 }

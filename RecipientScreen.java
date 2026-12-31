@@ -1,3 +1,4 @@
+import java.awt.GridLayout;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -17,6 +18,8 @@ class RecipientScreen extends StepScreen {
         Layout.add(form, app.form.textBox("name", "Recipient's full name", draft.name, 'N',
                 typed -> draft.name = typed));                      // saved after every key
 
+        Layout.add(form, bankNumberBoxes());
+
         // The account number is hidden while it is typed, because someone may be looking.
         String length = " (7 to 12 digits)";
         Layout.add(form, app.form.secretBox("accountNumber", "Account number" + length, draft.accountNumber, 'U',
@@ -29,5 +32,16 @@ class RecipientScreen extends StepScreen {
                 }),
                 startOverButton()));
         return form;
+    }
+
+    // The two numbers that find a bank branch in Canada, side by side
+    private JComponent bankNumberBoxes() {
+        JPanel pair = new JPanel(new GridLayout(1, 0, Look.px(16), 0));     // 1 row, with a gap between the boxes
+        pair.setOpaque(false);
+        pair.add(app.form.textBox("bankCode", "Institution number (3 digits)", draft.bankCode, 'I',
+                typed -> draft.bankCode = typed));
+        pair.add(app.form.textBox("transit", "Transit number (5 digits)", draft.transit, 'T',
+                typed -> draft.transit = typed));
+        return pair;
     }
 }
