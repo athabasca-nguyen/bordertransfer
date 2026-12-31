@@ -21,6 +21,9 @@ class Transfer {
     // The recipient's name
     String name = "";
 
+    // The recipient's account number
+    String accountNumber = "";
+
     // The account that pays
     Account from;
 
@@ -36,7 +39,7 @@ class Transfer {
 
     // True if nothing was typed yet, so nothing is lost by starting over
     boolean isEmpty() {
-        String everythingTyped = amount + name;
+        String everythingTyped = amount + name + accountNumber;
         return everythingTyped.trim().isEmpty();
     }
 }

@@ -17,6 +17,11 @@ class RecipientScreen extends StepScreen {
         Layout.add(form, app.form.textBox("name", "Recipient's full name", draft.name, 'N',
                 typed -> draft.name = typed));                      // saved after every key
 
+        // The account number is hidden while it is typed, because someone may be looking.
+        String length = " (7 to 12 digits)";
+        Layout.add(form, app.form.secretBox("accountNumber", "Account number" + length, draft.accountNumber, 'U',
+                typed -> draft.accountNumber = typed));
+
         Layout.add(form, Layout.row(
                 Controls.button("\u2190 Back", 'B', () -> app.go(AppWindow.AMOUNT)),                        // \u2190 is a left arrow
                 Controls.mainButton("Continue to review \u2192", 'C', () -> {                               // \u2192 is an arrow

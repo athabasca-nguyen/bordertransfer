@@ -4,6 +4,7 @@ import java.util.function.Consumer;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
@@ -13,6 +14,9 @@ import javax.swing.event.DocumentListener;
  * Makes the text boxes. Each box has a short name called a key, for example "amount".
  */
 class Form {
+
+    // The round dot that hides a letter
+    private static final char DOT = '\u2022';
 
     // The key of a box and the message to show under it. Empty when everything is fine.
     final Map<String, String> errors = new LinkedHashMap<>();
@@ -24,6 +28,17 @@ class Form {
     JPanel textBox(String key, String title, String value, char shortcut, Consumer<String> save) {
         JTextField box = new JTextField(value, 16);                 // at least 16 letters wide
         JPanel panel = prepare(key, title, box, shortcut, save);
+        addErrorMessage(key, box, panel);
+        return panel;
+    }
+
+    // The same as textBox, but the text is hidden behind dots
+    JPanel secretBox(String key, String title, String value, char shortcut, Consumer<String> save) {
+        JPasswordField box = new JPasswordField(value, 16);
+        JPanel panel = prepare(key, title, box, shortcut, save);
+
+        box.setEchoChar(DOT);
+
         addErrorMessage(key, box, panel);
         return panel;
     }
