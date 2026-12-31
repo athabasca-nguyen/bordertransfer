@@ -2,6 +2,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -32,12 +33,19 @@ class Form {
         return panel;
     }
 
-    // The same as textBox, but the text is hidden behind dots
+    // The same as textBox, but the text is hidden behind dots until "Show account number" is ticked
     JPanel secretBox(String key, String title, String value, char shortcut, Consumer<String> save) {
         JPasswordField box = new JPasswordField(value, 16);
         JPanel panel = prepare(key, title, box, shortcut, save);
 
+        JCheckBox show = new JCheckBox("Show account number");
+        show.setOpaque(false);                                      // let the page colour show through
+        show.addActionListener(e -> {
+            if (show.isSelected()) box.setEchoChar((char) 0);       // 0 means "do not hide"
+            else box.setEchoChar(DOT);
+        });
         box.setEchoChar(DOT);
+        Layout.add(panel, show);
 
         addErrorMessage(key, box, panel);
         return panel;
