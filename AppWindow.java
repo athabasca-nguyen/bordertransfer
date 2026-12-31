@@ -45,6 +45,7 @@ class AppWindow extends JFrame {
                 pageButton("Send money", 'M', false),
                 pageButton("History", 'H', true));
 
+        form.forgetFields();                                        // the old text boxes are about to disappear
         JComponent screen;
         if (inHistory) screen = new HistoryScreen(this).build();
         else screen = new SendScreen(this).build();
@@ -62,6 +63,8 @@ class AppWindow extends JFrame {
         setContentPane(scroll);
         revalidate();                                               
         repaint();                                                  
+
+        form.focusBestField();
     }
 
     // Goes to a step of "Send money"

@@ -2,8 +2,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -14,6 +16,9 @@ class Form {
 
     // The key of a box and the message to show under it. Empty when everything is fine.
     final Map<String, String> errors = new LinkedHashMap<>();
+
+    // The key and the control, in the order they were put on the page
+    private final Map<String, JComponent> fields = new LinkedHashMap<>();
 
     // A title, a text box and, if needed, the error right under it. "save" is the code that stores the typed text.
     JPanel textBox(String key, String title, String value, char shortcut, Consumer<String> save) {
@@ -41,6 +46,7 @@ class Form {
             }
         });
         Controls.focusRing(box);
+        remember(key, box);
         return Controls.withTitle(title, shortcut, box);
     }
 
@@ -50,5 +56,29 @@ class Form {
         String message = errors.get(key);
         Layout.add(panel, Labels.bold("\u26A0 " + message, 14, Look.RED));      // \u26A0 is a warning sign, so it is not marked by colour alone
         box.getAccessibleContext().setAccessibleDescription(message);           // read aloud by screen readers
+    }
+
+    // Writes down a control, so focusBestField() can find it later
+    void remember(String key, JComponent control) {
+        fields.put(key, control);
+    }
+
+    // Called before a new page is drawn
+    void forgetFields() {
+        fields.clear();
+    }
+
+    // Puts the cursor in the first field of the page
+    void focusBestField() {
+        JComponent best = bestField();
+
+        // invokeLater waits until the new page is ready. Only then can the cursor move there.
+        if (best != null) SwingUtilities.invokeLater(() -> best.requestFocusInWindow());
+    }
+
+    // The first field, or null if the page has none
+    private JComponent bestField() {
+        if (fields.isEmpty()) return null;
+        return fields.values().iterator().next();
     }
 }

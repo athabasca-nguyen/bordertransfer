@@ -23,7 +23,9 @@ class ReviewScreen extends StepScreen {
                         "To", draft.name,
                         "Reference", draft.reference));
 
+        // The keyboard starts on "Change amount", not on Send, so nobody sends by accident
         JButton changeAmount = Controls.button("Change amount", 'A', () -> app.go(AppWindow.AMOUNT));
+        app.form.remember("changeAmount", changeAmount);
 
         // The button says how much will leave the account
         String total = TextTools.money("USD", draft.totalTaken());
