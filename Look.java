@@ -11,6 +11,7 @@ import javax.swing.plaf.FontUIResource;
 class Look {
 
     static final Color NAVY = new Color(0x17375E);          // titles
+    static final Color PALE = new Color(0xEEF3F9);          // the background of the summary
     static final Color GREY = new Color(0x4A5560);          // hints and questions
     static final Color LINE = new Color(0x8A97A6);          // thin borders
     static final Color FOCUS = new Color(0xD35400);         // the orange ring

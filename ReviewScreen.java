@@ -31,12 +31,11 @@ class ReviewScreen extends StepScreen {
 
         // The button says how much will leave the account
         String total = TextTools.money("USD", draft.totalTaken());
-        Layout.add(form, Layout.row(
+        return withSummary(form,
                 changeAmount,
                 Controls.button("Change recipient", 'R', () -> app.go(AppWindow.RECIPIENT)),
                 startOverButton(),
-                Controls.mainButton("Send " + total + " \u2192", 'S', () -> send())));         // \u2192 is an arrow
-        return form;
+                Controls.mainButton("Send " + total + " \u2192", 'S', () -> send()));          // \u2192 is an arrow
     }
 
     // Runs when Send is pressed

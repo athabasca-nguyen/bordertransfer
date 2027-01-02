@@ -1,3 +1,4 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -36,5 +37,22 @@ class Layout {
         place.fill = GridBagConstraints.HORIZONTAL;         
         place.insets = new Insets(4, 0, 4, 0);             
         column.add(item, place);
+    }
+
+    // Two parts next to each other. The left part gets all the extra width.
+    static JPanel sideBySide(JComponent left, JComponent right) {
+        JPanel panel = new JPanel(new BorderLayout(Look.px(28), 0));            // 28 pixels between them
+        panel.setOpaque(false);
+        panel.add(atTop(left), BorderLayout.CENTER);
+        panel.add(atTop(right), BorderLayout.EAST);
+        return panel;
+    }
+
+    // Keeps an item at the top of its space, so it is not stretched down the page.
+    static JPanel atTop(JComponent item) {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setOpaque(false);
+        panel.add(item, BorderLayout.NORTH);
+        return panel;
     }
 }

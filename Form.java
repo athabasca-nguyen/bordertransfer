@@ -77,7 +77,7 @@ class Form {
     private void addErrorMessage(String key, JTextField box, JPanel panel) {
         if (!errors.containsKey(key)) return;
         String message = errors.get(key);
-        Layout.add(panel, Labels.bold("\u26A0 " + message, 14, Look.RED));      // \u26A0 is a warning sign, so it is not marked by colour alone
+        Layout.add(panel, Labels.error("\u26A0 " + message));                   // \u26A0 is a warning sign, so it is not marked by colour alone
         box.getAccessibleContext().setAccessibleDescription(message);           // read aloud by screen readers
     }
 

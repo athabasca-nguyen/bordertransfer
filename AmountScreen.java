@@ -23,7 +23,6 @@ class AmountScreen extends StepScreen {
         JButton next = Controls.mainButton("Continue \u2192", 'C', () -> {              // \u2192 is an arrow
             if (app.check(AppWindow.AMOUNT)) app.go(AppWindow.RECIPIENT);
         });
-        Layout.add(form, Layout.row(next, startOverButton()));
-        return form;
+        return withSummary(form, next, startOverButton());
     }
 }

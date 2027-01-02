@@ -1,3 +1,4 @@
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -23,6 +24,11 @@ class Labels {
         return make(words, size, color, Font.BOLD, usualWidth());
     }
 
+    // An error under a text box. It wraps early, so it fits under a narrow box and does not push the summary off the screen.
+    static JLabel error(String words) {
+        return make(words, 14, Look.RED, Font.BOLD, 250);
+    }
+
     // How wide a line can get before it wraps
     private static int usualWidth() {
         return 430;
@@ -45,6 +51,15 @@ class Labels {
         label.setFont(font);
         label.setForeground(color);
         return label;
+    }
+
+    // One line of the summary: a name on the left and a value on the right
+    static JPanel pair(String left, String right) {
+        JPanel panel = new JPanel(new BorderLayout(Look.px(16), 0));        // at least 16 pixels between them
+        panel.setOpaque(false);
+        panel.add(make(left, 14, Look.GREY, Font.PLAIN, 400), BorderLayout.WEST);
+        panel.add(make(right, 14, Look.NAVY, Font.PLAIN, 400), BorderLayout.EAST);
+        return panel;
     }
 
     // A small list with a thin border. The words go in as name, value, name, value, and so on.

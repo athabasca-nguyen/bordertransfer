@@ -25,6 +25,7 @@ class AppWindow extends JFrame {
     boolean inHistory = false;                                  // true: History page, false: Send money page
     int step = AMOUNT;                                          // which step of "Send money" is showing
     final Form form = new Form();                               // makes the text boxes
+    SummaryBox summary;                                         // the cost box beside steps 1 to 3, null on other pages
 
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
@@ -46,6 +47,7 @@ class AppWindow extends JFrame {
                 pageButton("History", 'H', true));
 
         form.forgetFields();                                        // the old text boxes are about to disappear
+        summary = null;                                             // steps 1 to 3 make a new one
         JComponent screen;
         if (inHistory) screen = new HistoryScreen(this).build();
         else screen = new SendScreen(this).build();
