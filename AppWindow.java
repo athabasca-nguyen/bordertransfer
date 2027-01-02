@@ -29,7 +29,7 @@ class AppWindow extends JFrame {
 
     AppWindow() {
         super("BorderTransfer (demo - no real money)");             // title bar
-        setSize(1120, 760);
+        setSize(1140, 760);
         setMinimumSize(new Dimension(720, 560));                    // the window cannot get smaller than this
         setLocationRelativeTo(null);                                // the middle of the monitor
 

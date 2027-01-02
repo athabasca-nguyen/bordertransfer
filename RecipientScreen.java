@@ -1,4 +1,8 @@
+import java.awt.Color;
 import java.awt.GridLayout;
+import java.util.List;
+
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -22,6 +26,7 @@ class RecipientScreen extends StepScreen {
             Layout.add(form, Labels.bold("\u26A0 " + problems + things + " to fix before review", 15, Look.RED));   // \u26A0 is a warning sign
         }
 
+        Layout.add(form, accountList());
         Layout.add(form, app.form.textBox("name", "Recipient's full name", draft.name, 'N',
                 typed -> draft.name = typed));                      // saved after every key
 
@@ -42,6 +47,27 @@ class RecipientScreen extends StepScreen {
                     if (app.check(AppWindow.RECIPIENT)) app.go(AppWindow.REVIEW);
                 }),
                 startOverButton());
+    }
+
+    // The drop-down list of accounts that can pay. Only accounts in the right currency are offered.
+    private JPanel accountList() {
+        List<Account> rightCurrency = app.bank.accountsIn(draft.sendCurrency());
+        JComboBox<Account> list = new JComboBox<>(rightCurrency.toArray(new Account[0]));      // each line is the account's toString()
+        list.setSelectedItem(draft.from);
+        list.setBackground(Color.WHITE);
+        Controls.focusRing(list);
+
+        list.addActionListener(e -> {
+            Account picked = (Account) list.getSelectedItem();
+            if (picked != draft.from) {                             // picking the same account again changes nothing
+                draft.from = picked;
+                app.form.errors.clear();
+                list.hidePopup();                                   // close the open list first, or drawing the page again fails
+                app.render();
+            }
+        });
+        app.form.remember("from", list);
+        return Controls.withTitle("From your account", 'F', list);
     }
 
     // The boxes for the numbers that find the bank. Each country only shows the numbers it really uses.
