@@ -33,9 +33,16 @@ class SummaryBox {
         Layout.add(panel, Labels.bold("YOUR TRANSFER", 15, Look.NAVY));
         Layout.add(panel, Labels.pair("You send", amount));
         Layout.add(panel, Labels.pair("Transfer fee", TextTools.money("USD", Bank.FEE)));
-        Layout.add(panel, Labels.pair("<b>Total taken from your account</b>", "<b>" + total + "</b>"));
+        JPanel totalLine = totalLine(total);
+        totalLine.setPreferredSize(totalLine(TextTools.money("USD", Bank.LIMIT.add(Bank.FEE))).getPreferredSize());
+        Layout.add(panel, totalLine);                               // always as wide as the biggest total, so the page does not move
 
         panel.revalidate();                                         // work out the new positions
         panel.repaint();                                            // then draw
+    }
+
+    // The last line, in bold
+    private static JPanel totalLine(String total) {
+        return Labels.pair("<b>Total taken from your account</b>", "<b>" + total + "</b>");
     }
 }

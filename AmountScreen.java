@@ -15,8 +15,10 @@ class AmountScreen extends StepScreen {
     JComponent build() {
         JPanel form = Layout.column(Labels.bold("How much do you want to send?", 24, Look.NAVY));
 
-        Layout.add(form, app.form.textBox("amount", "Amount to send, in USD", draft.amount, 'A',
-                typed -> draft.amount = typed));                    // saved after every key
+        Layout.add(form, app.form.textBox("amount", "Amount to send, in USD", draft.amount, 'A', typed -> {
+            draft.amount = typed;                                   // saved after every key
+            app.summary.fill();                                     // and the cost box shows the new numbers
+        }));
         Layout.add(form, Labels.text("For example 250.00. Fee " + TextTools.money("USD", Bank.FEE) + ". Limit "
                 + TextTools.money("USD", Bank.LIMIT) + " for each transfer.", 13, Look.GREY));
 
