@@ -45,6 +45,7 @@ class SummaryBox {
         Layout.add(panel, new JSeparator());                        // a thin line
         Layout.add(panel, Labels.pair("Exchange rate", draft.rateText()));
         Layout.add(panel, Labels.pair("<b>Recipient gets</b>", "<b>" + gets + "</b>"));
+        Layout.add(panel, Labels.pair("Estimated arrival", Bank.arrivalDate()));
 
         panel.revalidate();                                         // work out the new positions
         panel.repaint();                                            // then draw

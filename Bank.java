@@ -1,7 +1,10 @@
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * A demo bank
@@ -53,6 +56,18 @@ class Bank {
         String reference = "BT-" + nextReferenceNumber;
         nextReferenceNumber = nextReferenceNumber + 1;
         return reference;
+    }
+
+    // The day the money should arrive: two business days from now, made up for the demo
+    static String arrivalDate() {
+        LocalDate day = LocalDate.now();
+        int businessDays = 0;
+        while (businessDays < 2) {
+            day = day.plusDays(1);
+            boolean isWeekday = day.getDayOfWeek().getValue() < 6;  // Monday is 1, Saturday is 6, Sunday is 7
+            if (isWeekday) businessDays++;
+        }
+        return day.format(DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", Locale.US));      // for example: Mon, Jan 4, 2027
     }
 
     // Sends a transfer: the total leaves the account that pays.
