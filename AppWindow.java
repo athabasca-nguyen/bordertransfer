@@ -24,6 +24,7 @@ class AppWindow extends JFrame {
     Transfer draft = newDraft();                                // the transfer being created
     boolean inHistory = false;                                  // true: History page, false: Send money page
     int step = AMOUNT;                                          // which step of "Send money" is showing
+    final Quote quote = new Quote();                            // the 2-minute promise on the exchange rate
     final Form form = new Form();                               // makes the text boxes
     SummaryBox summary;                                         // the cost box beside steps 1 to 3, null on other pages
 
@@ -130,8 +131,9 @@ class AppWindow extends JFrame {
         }
     }
 
-    // Gives the draft today's exchange rate for its direction
+    // Gives the draft today's exchange rate for its direction, and starts a new 2-minute promise
     void newQuote() {
+        quote.restart();
         draft.rate = bank.rate(draft.toCanada);
     }
 }

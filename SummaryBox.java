@@ -1,3 +1,4 @@
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.border.EmptyBorder;
@@ -9,6 +10,7 @@ class SummaryBox {
 
     final JPanel panel = Layout.column();
     private final AppWindow app;
+    private JLabel clock;                                           // how long the exchange rate is still good for
 
     SummaryBox(AppWindow app) {
         this.app = app;
@@ -45,6 +47,11 @@ class SummaryBox {
         Layout.add(panel, new JSeparator());                        // a thin line
         Layout.add(panel, Labels.pair("Exchange rate", draft.rateText()));
         Layout.add(panel, Labels.pair("<b>Recipient gets</b>", "<b>" + gets + "</b>"));
+
+        Layout.add(panel, new JSeparator());
+        clock = new JLabel(app.quote.text());
+        clock.setForeground(Look.NAVY);
+        Layout.add(panel, clock);
         Layout.add(panel, Labels.pair("Estimated arrival", Bank.arrivalDate()));
 
         panel.revalidate();                                         // work out the new positions
