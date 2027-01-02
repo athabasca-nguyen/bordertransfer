@@ -27,6 +27,7 @@ class RecipientScreen extends StepScreen {
         }
 
         Layout.add(form, accountList());
+        if (!InputChecks.enoughMoney(draft)) Layout.add(form, notEnoughMoneyBox());
         Layout.add(form, app.form.textBox("name", "Recipient's full name", draft.name, 'N',
                 typed -> draft.name = typed));                      // saved after every key
 
@@ -68,6 +69,15 @@ class RecipientScreen extends StepScreen {
         });
         app.form.remember("from", list);
         return Controls.withTitle("From your account", 'F', list);
+    }
+
+    // Shows what the account has and what the transfer needs, so nobody has to do the math
+    private JPanel notEnoughMoneyBox() {
+        String currency = draft.from.currency;
+        return Labels.box(Labels.text("<b>\u26A0 Not enough money in this account</b>"                 // \u26A0 is a warning sign
+                + "<br>This account has " + TextTools.money(currency, draft.from.balance)
+                + "<br>This transfer needs " + TextTools.money(currency, draft.totalTaken())
+                + "<br>Choose another account, or go back and send less.", 14, Look.RED));
     }
 
     // The boxes for the numbers that find the bank. Each country only shows the numbers it really uses.

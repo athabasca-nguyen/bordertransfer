@@ -38,9 +38,17 @@ class ReviewScreen extends StepScreen {
                 Controls.mainButton("Send " + total + " \u2192", 'S', () -> send()));          // \u2192 is an arrow
     }
 
-    // Runs when Send is pressed
+    // Runs when Send is pressed. Both steps are checked one last time before any money leaves.
     private void send() {
-        app.bank.send(draft);
-        app.go(AppWindow.RESULT);                                   // show the answer on its own page
+        if (!app.check(AppWindow.AMOUNT)) {                         // is the amount still fine?
+            app.step = AppWindow.AMOUNT;
+            app.render();                                           // not go(), because go() clears the messages
+        } else if (!app.check(AppWindow.RECIPIENT)) {               // are the account and the recipient still fine?
+            app.step = AppWindow.RECIPIENT;
+            app.render();
+        } else {
+            app.bank.send(draft);
+            app.go(AppWindow.RESULT);                               // show the answer on its own page
+        }
     }
 }

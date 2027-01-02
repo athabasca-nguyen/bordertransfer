@@ -42,13 +42,13 @@ class InputChecks {
     static Map<String, String> checkAmountStep(Transfer draft) {
         Map<String, String> problems = new LinkedHashMap<>();
         addProblem(problems, "amount", amountError(draft));
-        addProblem(problems, "amount", enoughMoney(draft) ? null : "There is not enough money in this account.");
         return problems;
     }
 
     // Checks step 2. The list is empty when everything is fine.
     static Map<String, String> checkRecipientStep(Transfer draft) {
         Map<String, String> problems = new LinkedHashMap<>();
+        addProblem(problems, "from", enoughMoney(draft) ? null : "Choose an account with enough money.");
         addProblem(problems, "name", nameError(draft.name));
 
         // Each country has its own bank numbers
