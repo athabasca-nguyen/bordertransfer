@@ -50,9 +50,16 @@ class InputChecks {
     static Map<String, String> checkRecipientStep(Transfer draft) {
         Map<String, String> problems = new LinkedHashMap<>();
         addProblem(problems, "name", nameError(draft.name));
-        addProblem(problems, "bankCode", digitsError("institution number", draft.bankCode, 3, 3));
-        addProblem(problems, "transit", digitsError("transit number", draft.transit, 5, 5));
-        addProblem(problems, "accountNumber", digitsError("account number", draft.accountNumber, 7, 12));
+
+        // Each country has its own bank numbers
+        if (draft.toCanada) {
+            addProblem(problems, "bankCode", digitsError("institution number", draft.bankCode, 3, 3));
+            addProblem(problems, "transit", digitsError("transit number", draft.transit, 5, 5));
+            addProblem(problems, "accountNumber", digitsError("account number", draft.accountNumber, 7, 12));
+        } else {
+            addProblem(problems, "bankCode", digitsError("routing number", draft.bankCode, 9, 9));
+            addProblem(problems, "accountNumber", digitsError("account number", draft.accountNumber, 4, 17));
+        }
         return problems;
     }
 

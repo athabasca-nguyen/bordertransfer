@@ -22,10 +22,10 @@ class Transfer {
     // The recipient's name
     String name = "";
 
-    // The institution number, which says which bank it is
+    // The number that says which bank it is: the institution number in Canada, the routing number in the US
     String bankCode = "";
 
-    // The transit number, which says which branch of the bank it is
+    // The transit number, which says which branch of the bank it is. Only Canada uses it.
     String transit = "";
 
     // The recipient's account number

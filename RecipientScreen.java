@@ -28,7 +28,7 @@ class RecipientScreen extends StepScreen {
         Layout.add(form, bankNumberBoxes());
 
         // The account number is hidden while it is typed, because someone may be looking.
-        String length = " (7 to 12 digits)";
+        String length = draft.toCanada ? " (7 to 12 digits)" : " (4 to 17 digits)";
         Layout.add(form, app.form.secretBox("accountNumber", "Account number" + length, draft.accountNumber, 'U',
                 typed -> draft.accountNumber = typed));
 
@@ -44,8 +44,15 @@ class RecipientScreen extends StepScreen {
                 startOverButton());
     }
 
-    // The two numbers that find a bank branch in Canada, side by side
+    // The boxes for the numbers that find the bank. Each country only shows the numbers it really uses.
     private JComponent bankNumberBoxes() {
+        // The United States needs one number
+        if (!draft.toCanada) {
+            return app.form.textBox("bankCode", "Routing number (9 digits)", draft.bankCode, 'R',
+                    typed -> draft.bankCode = typed);
+        }
+
+        // Canada needs two numbers, side by side
         JPanel pair = new JPanel(new GridLayout(1, 0, Look.px(16), 0));     // 1 row, with a gap between the boxes
         pair.setOpaque(false);
         // atTop keeps the boxes level when only one of them has an error

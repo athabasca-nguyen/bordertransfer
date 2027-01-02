@@ -50,9 +50,15 @@ class AmountScreen extends StepScreen {
         return button;
     }
 
-    // Turns the transfer around: the other currency, account and rate. The typed amount stays.
+    // Turns the transfer around: the other currency, account and rate. The typed amount and name stay.
     private void changeDirection(boolean toCanada) {
         draft.toCanada = toCanada;
+
+        // Bank numbers are different in each country, so the old ones are cleared
+        draft.bankCode = "";
+        draft.transit = "";
+        draft.accountNumber = "";
+
         draft.from = app.bank.firstAccount(draft.sendCurrency());
         app.newQuote();
     }
