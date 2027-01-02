@@ -28,6 +28,10 @@ class ResultScreen {
         return Layout.column(
                 Labels.bold(title, 24, Look.NAVY),
                 Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
+                Labels.facts(                                       // what happens next, in order
+                        "Now: Accepted", "Your bank has the instruction.",
+                        "Next: Processing", "It can no longer be cancelled.",
+                        "Last: Completed", "The money has reached " + transfer.name + ". Estimated " + Bank.arrivalDate() + "."),
                 Labels.facts(
                         "Total taken", totalTaken(),
                         "Recipient gets", TextTools.money(transfer.receiveCurrency(), transfer.recipientGets()),
