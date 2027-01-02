@@ -130,8 +130,8 @@ class AppWindow extends JFrame {
         }
     }
 
-    // Gives the draft today's exchange rate
+    // Gives the draft today's exchange rate for its direction
     void newQuote() {
-        draft.rate = bank.rate();
+        draft.rate = bank.rate(draft.toCanada);
     }
 }

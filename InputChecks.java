@@ -23,8 +23,9 @@ class InputChecks {
 
         // compareTo() above 0 means the amount is bigger than the limit.
         if (draft.amountSent().compareTo(Bank.LIMIT) > 0) {
-            return "The most you can send at one time is " + TextTools.money("USD", Bank.LIMIT)
-                    + ". You entered " + TextTools.money("USD", draft.amountSent()) + ".";
+            String currency = draft.sendCurrency();
+            return "The most you can send at one time is " + TextTools.money(currency, Bank.LIMIT)
+                    + ". You entered " + TextTools.money(currency, draft.amountSent()) + ".";
         }
 
         return null;

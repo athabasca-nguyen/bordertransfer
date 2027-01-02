@@ -8,10 +8,10 @@ import java.util.List;
  */
 class Bank {
 
-    // The fee for every transfer, in USD
+    // The fee for every transfer, in the currency that is sent
     static final BigDecimal FEE = new BigDecimal("5.00");
 
-    // The most you can send at one time, in USD
+    // The most you can send at one time, in the currency that is sent
     static final BigDecimal LIMIT = new BigDecimal("5000");
 
     // The sender's accounts
@@ -42,9 +42,10 @@ class Bank {
         return matches.get(0);
     }
 
-    // Today's made-up exchange rate. 1 USD buys this many CAD.
-    BigDecimal rate() {
-        return new BigDecimal("1.35");
+    // Today's made-up exchange rate for one direction
+    BigDecimal rate(boolean toCanada) {
+        if (toCanada) return new BigDecimal("1.35");                // 1 USD buys this many CAD
+        else return new BigDecimal("0.74");                         // 1 CAD buys this many USD
     }
 
     // A reference that nobody has used yet: BT-1005, then BT-1006, and so on

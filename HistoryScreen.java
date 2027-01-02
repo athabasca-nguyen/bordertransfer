@@ -20,7 +20,7 @@ class HistoryScreen {
         // One line for each sent transfer
         for (Transfer transfer : app.bank.history) {
             Layout.add(page, new JLabel(transfer.date + ", " + transfer.reference + ", "
-                    + TextTools.money("USD", transfer.totalTaken()) + ", " + transfer.status));
+                    + TextTools.money(transfer.sendCurrency(), transfer.totalTaken()) + ", " + transfer.status));
         }
         return page;
     }

@@ -20,7 +20,7 @@ class ReviewScreen extends StepScreen {
                 Labels.bold("Check everything, then send", 24, Look.NAVY),
                 Labels.facts(
                         "From", draft.from.shortName(),
-                        "To", draft.name + ", account ..." + draft.last4(),
+                        "To", draft.name + ", " + draft.country() + ", account ..." + draft.last4(),
                         "Reference", draft.reference),
                 Labels.box(Labels.text("Only the number format was checked. Make sure this is " + draft.name
                         + "'s account.", 14, Look.NAVY)));
@@ -30,7 +30,7 @@ class ReviewScreen extends StepScreen {
         app.form.remember("changeAmount", changeAmount);
 
         // The button says how much will leave the account
-        String total = TextTools.money("USD", draft.totalTaken());
+        String total = TextTools.money(draft.sendCurrency(), draft.totalTaken());
         return withSummary(form,
                 changeAmount,
                 Controls.button("Change recipient", 'R', () -> app.go(AppWindow.RECIPIENT)),

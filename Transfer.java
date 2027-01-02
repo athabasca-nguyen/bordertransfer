@@ -31,11 +31,32 @@ class Transfer {
     // The recipient's account number
     String accountNumber = "";
 
+    // The direction. True: USD to CAD. False: CAD to USD.
+    boolean toCanada = true;
+
     // The account that pays
     Account from;
 
     // The exchange rate. For example 1.35 means 1 USD buys 1.35 CAD.
     BigDecimal rate;
+
+    // ---- Words that depend on the direction ----
+    // "question ? a : b" is a short if. It gives a when the question is true, and b when it is false.
+
+    // The currency that leaves the sender's account
+    String sendCurrency() {
+        return toCanada ? "USD" : "CAD";
+    }
+
+    // The currency that the recipient gets
+    String receiveCurrency() {
+        return toCanada ? "CAD" : "USD";
+    }
+
+    // The country where the recipient's bank is
+    String country() {
+        return toCanada ? "Canada" : "United States";
+    }
 
     // ---- The math ----
     // Example with 1,000.00 USD at a rate of 1.35:
@@ -60,7 +81,7 @@ class Transfer {
 
     // For example: 1 USD = 1.3500 CAD
     String rateText() {
-        return "1 USD = " + rate.setScale(4) + " CAD";
+        return "1 " + sendCurrency() + " = " + rate.setScale(4) + " " + receiveCurrency();
     }
 
     // The last 4 digits of the account number. The full number is not shown again, to keep it private.

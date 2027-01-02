@@ -21,23 +21,25 @@ class SummaryBox {
     // Empties the box and writes every line again
     void fill() {
         Transfer draft = app.draft;
+        String send = draft.sendCurrency();
+        String receive = draft.receiveCurrency();
 
         // Show a dash until the typed amount makes sense
-        String amount = "USD -";
-        String total = "USD -";
-        String gets = "CAD -";
+        String amount = send + " -";
+        String total = send + " -";
+        String gets = receive + " -";
         if (InputChecks.amountError(draft) == null) {
-            amount = TextTools.money("USD", draft.amountSent());
-            total = TextTools.money("USD", draft.totalTaken());
-            gets = TextTools.money("CAD", draft.recipientGets());
+            amount = TextTools.money(send, draft.amountSent());
+            total = TextTools.money(send, draft.totalTaken());
+            gets = TextTools.money(receive, draft.recipientGets());
         }
 
         panel.removeAll();
-        Layout.add(panel, Labels.bold("YOUR TRANSFER", 15, Look.NAVY));
+        Layout.add(panel, Labels.bold("YOUR TRANSFER, " + send + " \u2192 " + receive, 15, Look.NAVY));   // \u2192 is an arrow
         Layout.add(panel, Labels.pair("You send", amount));
-        Layout.add(panel, Labels.pair("Transfer fee", TextTools.money("USD", Bank.FEE)));
+        Layout.add(panel, Labels.pair("Transfer fee", TextTools.money(send, Bank.FEE)));
         JPanel totalLine = totalLine(total);
-        totalLine.setPreferredSize(totalLine(TextTools.money("USD", Bank.LIMIT.add(Bank.FEE))).getPreferredSize());
+        totalLine.setPreferredSize(totalLine(TextTools.money(send, Bank.LIMIT.add(Bank.FEE))).getPreferredSize());
         Layout.add(panel, totalLine);                               // always as wide as the biggest total, so the page does not move
 
         Layout.add(panel, new JSeparator());                        // a thin line
