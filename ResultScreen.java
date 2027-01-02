@@ -30,6 +30,7 @@ class ResultScreen {
                 Labels.text(Status.meaning(transfer.status), 16, Look.NAVY),
                 Labels.facts(
                         "Total taken", totalTaken(),
+                        "Recipient gets", TextTools.money("CAD", transfer.recipientGets()),
                         "To", recipient),
                 Layout.row(newTransferButton()));
     }

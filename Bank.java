@@ -42,6 +42,11 @@ class Bank {
         return matches.get(0);
     }
 
+    // Today's made-up exchange rate. 1 USD buys this many CAD.
+    BigDecimal rate() {
+        return new BigDecimal("1.35");
+    }
+
     // A reference that nobody has used yet: BT-1005, then BT-1006, and so on
     String newReference() {
         String reference = "BT-" + nextReferenceNumber;

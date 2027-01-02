@@ -1,4 +1,5 @@
 import javax.swing.JPanel;
+import javax.swing.JSeparator;
 import javax.swing.border.EmptyBorder;
 
 /**
@@ -24,9 +25,11 @@ class SummaryBox {
         // Show a dash until the typed amount makes sense
         String amount = "USD -";
         String total = "USD -";
+        String gets = "CAD -";
         if (InputChecks.amountError(draft) == null) {
             amount = TextTools.money("USD", draft.amountSent());
             total = TextTools.money("USD", draft.totalTaken());
+            gets = TextTools.money("CAD", draft.recipientGets());
         }
 
         panel.removeAll();
@@ -36,6 +39,10 @@ class SummaryBox {
         JPanel totalLine = totalLine(total);
         totalLine.setPreferredSize(totalLine(TextTools.money("USD", Bank.LIMIT.add(Bank.FEE))).getPreferredSize());
         Layout.add(panel, totalLine);                               // always as wide as the biggest total, so the page does not move
+
+        Layout.add(panel, new JSeparator());                        // a thin line
+        Layout.add(panel, Labels.pair("Exchange rate", draft.rateText()));
+        Layout.add(panel, Labels.pair("<b>Recipient gets</b>", "<b>" + gets + "</b>"));
 
         panel.revalidate();                                         // work out the new positions
         panel.repaint();                                            // then draw

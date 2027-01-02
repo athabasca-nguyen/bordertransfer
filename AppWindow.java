@@ -35,6 +35,7 @@ class AppWindow extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);                    // the X ends the whole program
 
+        newQuote();
         render();
     }
 
@@ -108,9 +109,10 @@ class AppWindow extends JFrame {
         return transfer;
     }
 
-    // Begins step 1 with this transfer
+    // Begins step 1 with this transfer, and with today's rate
     void beginWith(Transfer transfer) {
         draft = transfer;
+        newQuote();
         go(AMOUNT);
     }
 
@@ -126,5 +128,10 @@ class AppWindow extends JFrame {
                 "Clear and start over", "Keep my details")) {
             startFresh();
         }
+    }
+
+    // Gives the draft today's exchange rate
+    void newQuote() {
+        draft.rate = bank.rate();
     }
 }

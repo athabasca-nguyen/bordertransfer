@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 /**
@@ -33,6 +34,15 @@ class Transfer {
     // The account that pays
     Account from;
 
+    // The exchange rate. For example 1.35 means 1 USD buys 1.35 CAD.
+    BigDecimal rate;
+
+    // ---- The math ----
+    // Example with 1,000.00 USD at a rate of 1.35:
+    //   amountSent()     1000.00
+    //   totalTaken()     1005.00    (1000.00 plus the 5.00 fee)
+    //   recipientGets()  1350.00    (1000.00 times 1.35)
+
     // The typed amount as a number. Dollar signs, commas and spaces are removed first.
     BigDecimal amountSent() {
         return new BigDecimal(amount.replaceAll("[$,\\s]", ""));
@@ -41,6 +51,16 @@ class Transfer {
     // What leaves the sender's account: the amount plus the fee
     BigDecimal totalTaken() {
         return amountSent().add(Bank.FEE);
+    }
+
+    // What the recipient gets at this transfer's own rate
+    BigDecimal recipientGets() {
+        return amountSent().multiply(rate).setScale(2, RoundingMode.HALF_UP);       // rounded to the nearest cent
+    }
+
+    // For example: 1 USD = 1.3500 CAD
+    String rateText() {
+        return "1 USD = " + rate.setScale(4) + " CAD";
     }
 
     // The last 4 digits of the account number. The full number is not shown again, to keep it private.
